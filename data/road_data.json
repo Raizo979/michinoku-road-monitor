@@ -1,7 +1,7 @@
 {
-  "version": "β1.0.0",
-  "updated_at": "2026-12-06T21:27:46+09:00",
-  "updated_at_text": "2026/12/06 21:27",
+  "version": "β1.0.1",
+  "updated_at": "2026-12-06T21:55:18+09:00",
+  "updated_at_text": "2026/12/06 21:55",
   "source": {
     "name": "青森みち情報（青森県）",
     "url": "https://www.koutsu-aomori.com/cgi-bin/index.cgi",
@@ -13,7 +13,7 @@
   "michinoku_status": {
     "status": "open",
     "label": "通行止めなし",
-    "site_time": "12月06日21時27分",
+    "site_time": "12月06日21時55分",
     "signals": [
       {
         "name": "国道（国管理）",
@@ -1193,49 +1193,6 @@
         }
       ],
       "stale": false
-    },
-    {
-      "id": "R21",
-      "name": "道の駅しちのへ",
-      "area": "周辺（七戸町字荒熊内）",
-      "observer": "",
-      "url": "https://www.koutsu-aomori.com/Road/yukijyoho3.cgi/21",
-      "fields": [
-        "weather",
-        "temp",
-        "snow_depth",
-        "road_surface"
-      ],
-      "latest": {
-        "time": null,
-        "time_iso": null,
-        "weather": null,
-        "temp": null,
-        "temp_val": null,
-        "snow_depth": null,
-        "snow_depth_val": null,
-        "road_surface": null
-      },
-      "stats": {
-        "snowfall_3h": null,
-        "snowfall_24h": null,
-        "temp_min_24h": null,
-        "temp_max_24h": null,
-        "snow_depth_change_24h": null
-      },
-      "history": [
-        {
-          "time": null,
-          "time_iso": null,
-          "weather": null,
-          "temp": null,
-          "temp_val": null,
-          "snow_depth": null,
-          "snow_depth_val": null,
-          "road_surface": null
-        }
-      ],
-      "stale": false
     }
   ],
   "cameras": [
@@ -1244,11 +1201,11 @@
       "name": "滝沢",
       "station": "A23",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM026",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM026.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM026.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM026.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam026.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     },
     {
@@ -1256,11 +1213,11 @@
       "name": "料金所（青森側）",
       "station": "A23",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM024",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM024.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM024.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM024.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam024.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     },
     {
@@ -1268,11 +1225,11 @@
       "name": "料金所（七戸側）",
       "station": "E22",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM025",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM025.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM025.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM025.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam025.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     },
     {
@@ -1280,11 +1237,11 @@
       "name": "新赤沢橋",
       "station": null,
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM023",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM023.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM023.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM023.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/shinnakazawacam.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     },
     {
@@ -1292,11 +1249,11 @@
       "name": "大坪川橋",
       "station": null,
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM022",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM022.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM022.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM022.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/ootsubokawabashicam.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     },
     {
@@ -1304,11 +1261,11 @@
       "name": "東天間トンネル（七戸側）",
       "station": "E22",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM021",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM021.jpg?20261206211500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM021.jpg?20261206214500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM021.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/higashitenmacam.jpg",
-      "captured_at": "2026-12-06T21:15:00+09:00",
-      "captured_text": "2026/12/06 21:15",
+      "captured_at": "2026-12-06T21:45:00+09:00",
+      "captured_text": "2026/12/06 21:45",
       "stale": false
     }
   ],

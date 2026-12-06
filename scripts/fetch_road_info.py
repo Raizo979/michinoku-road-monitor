@@ -4,7 +4,8 @@
 
 作成日 : 2026-12-06
 更新日 : 2026-12-06
-バージョン : β1.0.0
+バージョン : β1.0.1
+変更履歴 : β1.0.1 観測地点から道の駅しちのへを削除
 
 青森みち情報（https://www.koutsu-aomori.com/）から、みちのく有料道路と
 その周辺の積雪・気象データ、ライブカメラ画像、通行規制情報を取得し、
@@ -41,7 +42,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "β1.0.0"
+VERSION = "β1.0.1"
 
 # ---------------------------------------------------------------------------
 # 設定
@@ -75,8 +76,7 @@ STATIONS = [
      "url": f"{BASE}/Road/yukijyoho.cgi/E17"},
     {"id": "A01", "name": "青森", "area": "周辺（青森市・気象庁）",
      "url": f"{BASE}/Road/yukijyoho.cgi/A01"},
-    {"id": "R21", "name": "道の駅しちのへ", "area": "周辺（七戸町字荒熊内）",
-     "url": f"{BASE}/Road/yukijyoho3.cgi/21"},
+    # β1.0.1 道の駅しちのへ（yukijyoho3.cgi/21）は不要のため削除
 ]
 
 # カメラと参考観測地点の対応（未設定のカメラは観測値を表示しない）

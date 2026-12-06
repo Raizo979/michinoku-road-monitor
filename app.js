@@ -2,13 +2,14 @@
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
   更新日 : 2026-12-06
-  バージョン : β1.1.0
-  変更履歴 : β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖・予定は非表示）、ヘッダーに通行状況を表示
+  バージョン : β1.2.0
+  変更履歴 : β1.2.0 観測カードに気温・積雪深の24時間グラフを追加（ホバー/タップで値表示）
+             β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖・予定は非表示）、ヘッダーに通行状況を表示
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.1.0';
+  const APP_VERSION = 'β1.2.0';
   const DATA_URL = 'data/road_data.json';
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 画面の自動再読込（5分）
   const DATA_OLD_MIN = 90;                  // データが古いと警告する分数
@@ -190,8 +191,6 @@
       }
       if (fields.includes('weather')) rows.push(['天気', L.weather || '—', false]);
       if (fields.includes('road_surface')) rows.push(['路面', L.road_surface || '—', !!L.road_surface && !/乾燥/.test(L.road_surface)]);
-      if (S.temp_min_24h != null) rows.push(['最低(24h)', fmt(S.temp_min_24h, '℃', 1), false]);
-      if (S.temp_max_24h != null) rows.push(['最高(24h)', fmt(S.temp_max_24h, '℃', 1), false]);
 
       const chips = [];
       if (freeze) chips.push('<span class="chip cold">凍結注意</span>');
@@ -214,6 +213,7 @@
           <dl class="metrics">
             ${rows.map(([k, v, hot]) => `<div><dt>${k}</dt><dd class="${hot ? 'hot' : ''}">${esc(v)}</dd></div>`).join('')}
           </dl>
+          ${chartsHtml(s)}
           <div class="st-foot">
             <span>観測 ${esc(L.time || '—')}${obsMin != null ? `（${agoText(obsMin)}）` : ''}</span>
             <a href="${esc(s.url)}" target="_blank" rel="noopener">元データ</a>
@@ -221,6 +221,129 @@
         </article>`;
     }).join('');
   }
+
+  // ---------- 24時間グラフ（気温・積雪深を別々の小さな折れ線で表示） ----------
+  // 縦横比は CSS で伸縮させるため viewBox 固定 + non-scaling-stroke。
+  const VB_W = 100, VB_H = 40, PAD_Y = 3;
+
+  function chartsHtml(s) {
+    const fields = s.fields || [];
+    // history は新しい順 → 古い順に並べ替え
+    const hist = (s.history || []).slice().reverse();
+    const pts = (key) => hist.map((r) => ({
+      t: (r.time || '').slice(-5),          // "HH:MM"
+      v: r[key + '_val'] ?? null,
+    }));
+    const out = [];
+    if (fields.includes('temp')) {
+      out.push(sparkHtml(pts('temp'), { key: 'temp', label: '気温', unit: '℃', digits: 1, zeroLine: true }));
+    }
+    if (fields.includes('snow_depth')) {
+      out.push(sparkHtml(pts('snow_depth'), { key: 'snow', label: '積雪深', unit: 'cm', digits: 0, baseZero: true, area: true }));
+    }
+    return out.length ? `<div class="sparks">${out.join('')}</div>` : '';
+  }
+
+  function sparkHtml(points, o) {
+    const vals = points.map((p) => p.v).filter((v) => v != null);
+    const head = (extra) => `
+      <div class="spark-head">
+        <span class="spark-title"><i class="swatch ${o.key}" aria-hidden="true"></i>${o.label}<small>24h</small></span>
+        <span class="spark-range">${extra}</span>
+      </div>`;
+    if (vals.length < 2) {
+      return `<div class="spark">${head('')}<div class="spark-empty">データなし</div></div>`;
+    }
+    const min = Math.min(...vals);
+    const max = Math.max(...vals);
+    let lo, hi;
+    if (o.baseZero) {
+      lo = 0;
+      hi = Math.max(max * 1.15, 5);                // 0cm 続きでも潰れないよう最低5cm幅
+    } else {
+      const pad = Math.max((max - min) * 0.15, 0.5);
+      lo = min - pad;
+      hi = max + pad;
+    }
+    const n = points.length;
+    const x = (i) => (n === 1 ? VB_W / 2 : (i / (n - 1)) * VB_W);
+    const y = (v) => VB_H - PAD_Y - ((v - lo) / (hi - lo)) * (VB_H - PAD_Y * 2);
+
+    // 欠測で線を途切れさせる
+    const segs = [];
+    let cur = [];
+    points.forEach((p, i) => {
+      if (p.v == null) { if (cur.length) segs.push(cur); cur = []; return; }
+      cur.push([x(i), y(p.v)]);
+    });
+    if (cur.length) segs.push(cur);
+    const line = segs.map((sg) => 'M' + sg.map(([a, b]) => `${a.toFixed(2)},${b.toFixed(2)}`).join('L')).join('');
+    const area = o.area
+      ? segs.filter((sg) => sg.length > 1).map((sg) =>
+        `M${sg[0][0].toFixed(2)},${VB_H}` + sg.map(([a, b]) => `L${a.toFixed(2)},${b.toFixed(2)}`).join('') +
+        `L${sg[sg.length - 1][0].toFixed(2)},${VB_H}Z`).join('')
+      : '';
+    const zero = o.zeroLine && lo < 0 && hi > 0
+      ? `<line class="zero" x1="0" x2="${VB_W}" y1="${y(0).toFixed(2)}" y2="${y(0).toFixed(2)}" vector-effect="non-scaling-stroke"/>`
+      : '';
+
+    const f = (v) => `${Number(v).toFixed(o.digits)}${o.unit}`;
+    const range = o.baseZero
+      ? (max === min ? `変化なし ${f(max)}` : `最大 ${f(max)}`)
+      : `最低 ${f(min)} / 最高 ${f(max)}`;
+    // ホバー用データ（座標は % で持つ）
+    const hover = points.map((p, i) => [p.t, p.v, +(x(i)).toFixed(2), p.v == null ? null : +((y(p.v) / VB_H) * 100).toFixed(2)]);
+    const desc = `${o.label}の24時間推移。${points[0].t}から${points[n - 1].t}。${range}`;
+
+    return `
+      <div class="spark">
+        ${head(range)}
+        <div class="spark-plot ${o.key}" data-unit="${o.unit}" data-digits="${o.digits}" data-pts='${esc(JSON.stringify(hover))}'
+             role="img" aria-label="${esc(desc)}">
+          <svg viewBox="0 0 ${VB_W} ${VB_H}" preserveAspectRatio="none" aria-hidden="true">
+            ${zero}
+            ${area ? `<path class="area" d="${area}"/>` : ''}
+            <path class="line" d="${line}" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <span class="spark-cross" hidden></span>
+          <span class="spark-dot" hidden></span>
+          <span class="spark-tip" hidden></span>
+        </div>
+        <div class="spark-axis"><span>${esc(points[0].t)}</span>${zero ? '<span class="zero-note">点線＝0℃</span>' : ''}<span>${esc(points[n - 1].t)}</span></div>
+      </div>`;
+  }
+
+  // ホバー / タップで十字線と値を表示
+  function sparkPointer(e) {
+    const plot = e.target.closest('.spark-plot');
+    if (!plot) return;
+    const pts = JSON.parse(plot.dataset.pts);
+    const r = plot.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * 100;
+    // 最も近い点（欠測は飛ばす）
+    let best = null;
+    pts.forEach((p) => { if (p[1] != null && (best == null || Math.abs(p[2] - px) < Math.abs(best[2] - px))) best = p; });
+    if (!best) return;
+    const [t, v, bx, by] = best;
+    const cross = plot.querySelector('.spark-cross');
+    const dot = plot.querySelector('.spark-dot');
+    const tip = plot.querySelector('.spark-tip');
+    cross.style.left = dot.style.left = `${bx}%`;
+    dot.style.top = `${by}%`;
+    tip.textContent = `${t}　${Number(v).toFixed(Number(plot.dataset.digits))}${plot.dataset.unit}`;
+    tip.style.left = `${Math.min(Math.max(bx, 18), 82)}%`;
+    cross.hidden = dot.hidden = tip.hidden = false;
+  }
+  function sparkLeave(e) {
+    const plot = e.target.closest('.spark-plot');
+    if (!plot) return;
+    plot.querySelectorAll('.spark-cross,.spark-dot,.spark-tip').forEach((el) => { el.hidden = true; });
+  }
+  $('stationGrid').addEventListener('pointermove', sparkPointer);
+  $('stationGrid').addEventListener('pointerdown', sparkPointer);
+  $('stationGrid').addEventListener('pointerout', (e) => {
+    if (!e.relatedTarget || !e.target.closest('.spark-plot')?.contains(e.relatedTarget)) sparkLeave(e);
+  });
 
   function camImageUrl(c) {
     const stamp = imageBust || c.captured_at || data.updated_at || Date.now();
