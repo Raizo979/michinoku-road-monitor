@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  みちのく有料道路 状況モニター
+  作成日 : 2026-12-06
+  更新日 : 2026-12-06
+  バージョン : β1.0.0
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="description" content="みちのく有料道路と周辺の積雪・気温・ライブカメラ・通行規制をまとめて表示するダッシュボード">
+  <title>みちのく有料道路 状況モニター</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="title-block">
+      <h1>みちのく有料道路 状況モニター</h1>
+      <span class="version" id="appVersion">β1.0.0</span>
+    </div>
+    <div class="header-meta">
+      <div class="updated">
+        <span class="label">最終更新</span>
+        <time id="updatedAt">—</time>
+        <span class="ago" id="updatedAgo"></span>
+      </div>
+      <button type="button" class="btn" id="alertRestore" hidden>規制情報を表示</button>
+      <button type="button" class="btn btn-primary" id="reloadBtn" aria-label="データと画像を再読み込み">
+        <span class="reload-icon" aria-hidden="true">↻</span> 更新
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- アラート・規制情報 -->
+    <section class="panel alert-panel" id="alertPanel" aria-labelledby="alertTitle">
+      <div class="panel-bar">
+        <h2 id="alertTitle">通行規制・お知らせ</h2>
+        <div class="win-btns">
+          <button type="button" class="win-btn" data-act="min" aria-label="最小化" title="最小化">–</button>
+          <button type="button" class="win-btn" data-act="close" aria-label="閉じる" title="閉じる">×</button>
+        </div>
+      </div>
+      <div class="panel-body" id="alertBody">
+        <div class="status-banner unknown" id="statusBanner">
+          <span class="status-dot" aria-hidden="true"></span>
+          <div>
+            <div class="status-main" id="statusMain">読み込み中…</div>
+            <div class="status-sub" id="statusSub"></div>
+          </div>
+        </div>
+        <div class="signals" id="signals"></div>
+        <ul class="reg-list" id="regList"></ul>
+      </div>
+    </section>
+
+    <!-- 観測データ -->
+    <section aria-labelledby="stTitle">
+      <h2 class="section-title" id="stTitle">観測データ <small>積雪・降雪・気温（毎時）</small></h2>
+      <div class="grid station-grid" id="stationGrid"></div>
+    </section>
+
+    <!-- ライブカメラ -->
+    <section aria-labelledby="camTitle">
+      <h2 class="section-title" id="camTitle">ライブカメラ <small>約15分ごとに更新・タップで拡大</small></h2>
+      <div class="grid camera-grid" id="cameraGrid"></div>
+    </section>
+
+    <p class="fetch-errors" id="fetchErrors" hidden></p>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      出典：<a id="srcLink" href="https://www.koutsu-aomori.com/cgi-bin/index.cgi" target="_blank" rel="noopener">青森みち情報（青森県）</a>
+      ／ <a id="camLink" href="https://www.koutsu-aomori.com/Road/livecamera.html" target="_blank" rel="noopener">ライブカメラ一覧</a>
+      ／ <a id="regLink" href="https://www.koutsu-aomori.com/tukodome_map/index.html" target="_blank" rel="noopener">通行規制マップ</a>
+    </p>
+    <p class="note">本ページは非公式の閲覧用ツールです。データは約30分ごとに自動取得しています。運転前には必ず公式情報をご確認ください。</p>
+    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.0.0</span></p>
+  </footer>
+
+  <!-- 拡大表示用フローティングウィンドウ（ドラッグ移動・最小化・閉じる） -->
+  <div class="float-win" id="viewer" role="dialog" aria-modal="false" aria-labelledby="viewerTitle" hidden>
+    <div class="float-bar" id="viewerBar">
+      <span class="float-title" id="viewerTitle">カメラ</span>
+      <div class="win-btns">
+        <button type="button" class="win-btn" data-act="min" aria-label="最小化" title="最小化">–</button>
+        <button type="button" class="win-btn" data-act="close" aria-label="閉じる" title="閉じる">×</button>
+      </div>
+    </div>
+    <div class="float-body" id="viewerBody"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

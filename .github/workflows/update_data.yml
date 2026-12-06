@@ -1,0 +1,56 @@
+# みちのく有料道路 状況モニター - データ自動更新
+# 作成日 : 2026-12-06
+# 更新日 : 2026-12-06
+# バージョン : β1.0.0
+#
+# 30分おき（UTC 基準の cron。JST でも 00分/30分）に青森みち情報から取得し、
+# data/ に差分がある場合のみコミット＆プッシュする。
+
+name: Update road data
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-road-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch road info
+        env:
+          TZ: Asia/Tokyo
+          PYTHONIOENCODING: utf-8
+        run: python scripts/fetch_road_info.py
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data/
+          if git diff --cached --quiet; then
+            echo "差分なし。コミットしません。"
+            exit 0
+          fi
+          git commit -m "data: update road info $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
+          for i in 1 2 3; do
+            git pull --rebase --autostash && git push && exit 0
+            echo "push に失敗。再試行 ($i)"; sleep 5
+          done
+          exit 1
