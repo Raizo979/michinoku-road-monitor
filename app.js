@@ -2,12 +2,13 @@
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
   更新日 : 2026-12-06
-  バージョン : β1.0.0
+  バージョン : β1.1.0
+  変更履歴 : β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖・予定は非表示）、ヘッダーに通行状況を表示
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.0.0';
+  const APP_VERSION = 'β1.1.0';
   const DATA_URL = 'data/road_data.json';
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 画面の自動再読込（5分）
   const DATA_OLD_MIN = 90;                  // データが古いと警告する分数
@@ -16,6 +17,7 @@
   const $ = (id) => document.getElementById(id);
   let data = null;
   let imageBust = null;   // 手動更新時は現在時刻でキャッシュ回避
+  let alertClosedKey = null;  // 閉じたときの規制内容（内容が変われば再表示）
 
   // ---------- ユーティリティ ----------
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
@@ -113,6 +115,23 @@
 
   function renderAlerts() {
     const st = data.michinoku_status || { status: 'unknown', label: '不明' };
+
+    // ヘッダーの通行状況（常時表示）
+    const rs = $('roadStatus');
+    rs.className = `road-status ${st.status || 'unknown'}`;
+    rs.textContent = {
+      open: '● 通行止めなし',
+      closed: '● 通行止め',
+    }[st.status] || '● 状況不明';
+
+    // 表示対象：冬期閉鎖と開始前（予定）を除いた、実施中の規制のみ
+    const regs = (data.regulations || []).filter((r) => r.level !== 'seasonal' && !r.upcoming);
+    const hasAlert = st.status === 'closed' || regs.length > 0;
+    const key = JSON.stringify([st.status, regs.map((r) => r.id)]);
+    if (alertClosedKey !== null && alertClosedKey !== key) alertClosedKey = null;
+    showAlertPanel(hasAlert, key);
+    if (!hasAlert) return;
+
     const banner = $('statusBanner');
     banner.className = `status-banner ${st.status || 'unknown'}`;
     const mainText = {
@@ -125,39 +144,24 @@
       st.stale ? '※取得失敗のため前回の情報' : '',
     ].filter(Boolean).join('　');
 
-    $('signals').innerHTML = (st.signals || [])
-      .filter((s) => !s.is_michinoku)
-      .map((s) => `<span class="chip ${s.closed ? 'danger' : 'dim'}">${esc(s.name)}：${esc(s.label)}</span>`)
-      .join('');
+    const levelLabel = { closed: '通行止め', chain: 'チェーン規制', info: '規制' };
+    const levelChip = { closed: 'danger', chain: 'warn', info: 'dim' };
 
-    const regs = data.regulations || [];
-    const notices = data.notices || [];
-    const levelLabel = { closed: '通行止め', chain: 'チェーン規制', info: '規制', seasonal: '冬期閉鎖' };
-    const levelChip = { closed: 'danger', chain: 'warn', info: 'dim', seasonal: 'dim' };
-
-    const items = [
-      ...notices.map((n) => `<li class="reg-item notice"><div class="reg-head"><span class="chip warn">お知らせ</span>${esc(n)}</div></li>`),
-      ...regs.map((r) => `
+    const items = regs.map((r) => `
         <li class="reg-item ${esc(r.level)}">
           <div class="reg-head">
             <span class="chip ${levelChip[r.level] || 'dim'}">${esc(levelLabel[r.level] || r.content)}</span>
-            ${r.upcoming ? '<span class="chip">予定</span>' : ''}
             <span>${esc(r.route)}</span>
           </div>
           <div class="reg-sub">${esc(r.start_point)} ～ ${esc(r.end_point)}${r.length ? `（${esc(r.length)}）` : ''}</div>
           <div class="reg-sub">${esc(r.content)}${r.reason ? `／${esc(r.reason)}` : ''}　${esc(r.start_date)} ～ ${esc(r.end_date)}</div>
           ${r.remark ? `<div class="reg-remark">${esc(r.remark)}</div>` : ''}
-        </li>`),
-    ];
-    $('regList').innerHTML = items.length
-      ? items.join('')
-      : '<li class="reg-empty">周辺の県管理道路に規制情報はありません。</li>';
+        </li>`);
+    $('regList').innerHTML = items.join('');
+    $('regList').hidden = !items.length;
 
-    const severe = st.status === 'closed' || regs.some((r) => !r.upcoming && (r.level === 'closed' || r.level === 'chain'));
-    const panel = $('alertPanel');
-    panel.classList.toggle('has-closed', severe);
-    // 重大な規制があるときは閉じていても自動で再表示
-    if (severe && panel.hidden) setAlertVisible(true);
+    const severe = st.status === 'closed' || regs.some((r) => r.level === 'closed' || r.level === 'chain');
+    $('alertPanel').classList.toggle('has-closed', severe);
   }
 
   function stationById(id) {
@@ -293,9 +297,12 @@
   }
 
   // ---------- アラートパネル（最小化・閉じる） ----------
-  function setAlertVisible(show) {
-    $('alertPanel').hidden = !show;
-    $('alertRestore').hidden = show;
+  // hasAlert: 規制があるか / key: 現在の規制内容（閉じた後に内容が変われば再表示）
+  function showAlertPanel(hasAlert, key) {
+    const closedByUser = alertClosedKey !== null && alertClosedKey === key;
+    $('alertPanel').hidden = !hasAlert || closedByUser;
+    $('alertRestore').hidden = !(hasAlert && closedByUser);
+    $('alertPanel').dataset.key = key;
   }
 
   $('alertPanel').querySelector('.panel-bar').addEventListener('click', (e) => {
@@ -306,10 +313,14 @@
       e.target.textContent = p.classList.contains('minimized') ? '□' : '–';
       e.target.title = e.target.ariaLabel = p.classList.contains('minimized') ? '元に戻す' : '最小化';
     } else if (act === 'close') {
-      setAlertVisible(false);
+      alertClosedKey = $('alertPanel').dataset.key || '';
+      showAlertPanel(true, alertClosedKey);
     }
   });
-  $('alertRestore').addEventListener('click', () => setAlertVisible(true));
+  $('alertRestore').addEventListener('click', () => {
+    alertClosedKey = null;
+    showAlertPanel(true, $('alertPanel').dataset.key || '');
+  });
 
   // ---------- 拡大ビューア（ドラッグ移動・最小化・閉じる） ----------
   const viewer = $('viewer');

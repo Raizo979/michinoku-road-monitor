@@ -2,7 +2,8 @@
   みちのく有料道路 状況モニター - スタイル
   作成日 : 2026-12-06
   更新日 : 2026-12-06
-  バージョン : β1.0.0
+  バージョン : β1.1.0
+  変更履歴 : β1.1.0 ヘッダーの通行状況表示を追加
 */
 
 :root {
@@ -83,6 +84,18 @@ button { font: inherit; color: inherit; }
 .updated time { font-weight: 600; }
 .updated .ago { font-size: 12px; color: var(--text-dim); }
 .updated .ago.old { color: var(--warn); }
+
+.road-status {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  white-space: nowrap;
+}
+.road-status.open { color: var(--ok); border-color: rgba(63, 185, 80, .5); }
+.road-status.closed { color: #fff; background: var(--danger); border-color: var(--danger); }
 
 .btn {
   display: inline-flex;

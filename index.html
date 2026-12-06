@@ -3,7 +3,8 @@
   みちのく有料道路 状況モニター
   作成日 : 2026-12-06
   更新日 : 2026-12-06
-  バージョン : β1.0.0
+  バージョン : β1.1.0
+  変更履歴 : β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖は非表示）、ヘッダーに通行状況を表示
 -->
 <html lang="ja">
 <head>
@@ -18,9 +19,10 @@
   <header class="app-header">
     <div class="title-block">
       <h1>みちのく有料道路 状況モニター</h1>
-      <span class="version" id="appVersion">β1.0.0</span>
+      <span class="version" id="appVersion">β1.1.0</span>
     </div>
     <div class="header-meta">
+      <span class="road-status unknown" id="roadStatus" title="みちのく有料道路の通行状況">● 状況確認中</span>
       <div class="updated">
         <span class="label">最終更新</span>
         <time id="updatedAt">—</time>
@@ -35,9 +37,10 @@
 
   <main>
     <!-- アラート・規制情報 -->
-    <section class="panel alert-panel" id="alertPanel" aria-labelledby="alertTitle">
+    <!-- 規制があるときだけ app.js が表示する -->
+    <section class="panel alert-panel" id="alertPanel" aria-labelledby="alertTitle" hidden>
       <div class="panel-bar">
-        <h2 id="alertTitle">通行規制・お知らせ</h2>
+        <h2 id="alertTitle">通行規制情報</h2>
         <div class="win-btns">
           <button type="button" class="win-btn" data-act="min" aria-label="最小化" title="最小化">–</button>
           <button type="button" class="win-btn" data-act="close" aria-label="閉じる" title="閉じる">×</button>
@@ -51,7 +54,6 @@
             <div class="status-sub" id="statusSub"></div>
           </div>
         </div>
-        <div class="signals" id="signals"></div>
         <ul class="reg-list" id="regList"></ul>
       </div>
     </section>
@@ -78,7 +80,7 @@
       ／ <a id="regLink" href="https://www.koutsu-aomori.com/tukodome_map/index.html" target="_blank" rel="noopener">通行規制マップ</a>
     </p>
     <p class="note">本ページは非公式の閲覧用ツールです。データは約30分ごとに自動取得しています。運転前には必ず公式情報をご確認ください。</p>
-    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.0.0</span></p>
+    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.1.0</span></p>
   </footer>
 
   <!-- 拡大表示用フローティングウィンドウ（ドラッグ移動・最小化・閉じる） -->
