@@ -2,9 +2,10 @@
 <!--
   みちのく有料道路 状況モニター
   作成日 : 2026-12-06
-  更新日 : 2026-12-06
-  バージョン : β1.2.0
-  変更履歴 : β1.2.0 観測カードに気温・積雪深の24時間グラフを追加
+  更新日 : 2026-12-07
+  バージョン : β1.2.1
+  変更履歴 : β1.2.1 カメラ時刻表示の見直し（取得時 ○○ 現在／自動取得停止時のみ更新遅延表示）
+             β1.2.0 観測カードに気温・積雪深の24時間グラフを追加
              β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖は非表示）、ヘッダーに通行状況を表示
 -->
 <html lang="ja">
@@ -20,7 +21,7 @@
   <header class="app-header">
     <div class="title-block">
       <h1>みちのく有料道路 状況モニター</h1>
-      <span class="version" id="appVersion">β1.2.0</span>
+      <span class="version" id="appVersion">β1.2.1</span>
     </div>
     <div class="header-meta">
       <span class="road-status unknown" id="roadStatus" title="みちのく有料道路の通行状況">● 状況確認中</span>
@@ -67,7 +68,8 @@
 
     <!-- ライブカメラ -->
     <section aria-labelledby="camTitle">
-      <h2 class="section-title" id="camTitle">ライブカメラ <small>約15分ごとに更新・タップで拡大</small></h2>
+      <h2 class="section-title" id="camTitle">ライブカメラ <small>画像は常に最新（公式で約15分ごと更新）・タップで拡大</small></h2>
+      <p class="cam-notice" id="camNotice" role="status" hidden></p>
       <div class="grid camera-grid" id="cameraGrid"></div>
     </section>
 
@@ -81,7 +83,7 @@
       ／ <a id="regLink" href="https://www.koutsu-aomori.com/tukodome_map/index.html" target="_blank" rel="noopener">通行規制マップ</a>
     </p>
     <p class="note">本ページは非公式の閲覧用ツールです。データは約30分ごとに自動取得しています。運転前には必ず公式情報をご確認ください。</p>
-    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.2.0</span></p>
+    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.2.1</span></p>
   </footer>
 
   <!-- 拡大表示用フローティングウィンドウ（ドラッグ移動・最小化・閉じる） -->

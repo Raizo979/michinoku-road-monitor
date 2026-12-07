@@ -1,19 +1,20 @@
 /*
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
-  更新日 : 2026-12-06
-  バージョン : β1.2.0
-  変更履歴 : β1.2.0 観測カードに気温・積雪深の24時間グラフを追加（ホバー/タップで値表示）
+  更新日 : 2026-12-07
+  バージョン : β1.2.1
+  変更履歴 : β1.2.1 カメラ時刻を「取得時 ○○ 現在」表示に変更、画像は常に最新を読込、
+                    更新遅延はカメラ単位ではなく自動取得が止まっている時のみ表示
+             β1.2.0 観測カードに気温・積雪深の24時間グラフを追加（ホバー/タップで値表示）
              β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖・予定は非表示）、ヘッダーに通行状況を表示
 */
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.2.0';
+  const APP_VERSION = 'β1.2.1';
   const DATA_URL = 'data/road_data.json';
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 画面の自動再読込（5分）
   const DATA_OLD_MIN = 90;                  // データが古いと警告する分数
-  const CAM_OLD_MIN = 45;                   // カメラ画像が古いと警告する分数
 
   const $ = (id) => document.getElementById(id);
   let data = null;
@@ -112,6 +113,7 @@
     el.textContent = min == null ? '' : `（${agoText(min)}）`;
     el.classList.toggle('old', min != null && min > DATA_OLD_MIN);
     el.title = min != null && min > DATA_OLD_MIN ? '自動取得が止まっている可能性があります' : '';
+    renderCamNotice();
   }
 
   function renderAlerts() {
@@ -345,9 +347,29 @@
     if (!e.relatedTarget || !e.target.closest('.spark-plot')?.contains(e.relatedTarget)) sparkLeave(e);
   });
 
+  // 画像URLは公式側で常に最新に差し替わるため、5分単位の値でキャッシュを回避して最新を読む
   function camImageUrl(c) {
-    const stamp = imageBust || c.captured_at || data.updated_at || Date.now();
+    const stamp = imageBust || Math.floor(Date.now() / (5 * 60 * 1000));
     return withBust(c.image_url, stamp);
+  }
+
+  // 公式ページの「○○ 現在」（データ取得時点）を短く表示
+  function camTimeText(c) {
+    const t = c.captured_text ? c.captured_text.slice(5) : null;   // "MM/DD HH:MM"
+    return t ? `取得時 ${t} 現在` : '取得時刻不明';
+  }
+
+  // 自動取得が止まっているときだけ、カメラ欄に注意を出す
+  function renderCamNotice() {
+    const el = $('camNotice');
+    if (!el || !data) return;
+    const min = minutesSince(data.updated_at);
+    const stopped = min != null && min > DATA_OLD_MIN;
+    el.hidden = !stopped;
+    if (stopped) {
+      el.textContent = `更新遅延：自動取得が${agoText(min).replace('前', '')}止まっています。`
+        + `画像は最新ですが、時刻と観測値は ${data.updated_at_text || ''} 時点のものです。`;
+    }
   }
 
   function obsSummaryHtml(c) {
@@ -372,22 +394,21 @@
       return;
     }
     $('cameraGrid').innerHTML = list.map((c, i) => {
-      const min = minutesSince(c.captured_at);
-      const old = min != null && min > CAM_OLD_MIN;
       return `
         <article class="card camera-card${c.stale ? ' stale' : ''}">
           <button type="button" class="cam-thumb" data-cam="${i}" aria-label="${esc(c.name)} を拡大表示">
             <img src="${esc(camImageUrl(c))}" alt="${esc(c.name)} のライブカメラ画像" loading="lazy" decoding="async"
                  data-fallback="${esc(c.thumb_url || '')}" width="352" height="288">
-            <span class="cam-time${old ? ' old' : ''}">${esc(c.captured_text || '時刻不明')}${min != null ? `・${agoText(min)}` : ''}</span>
+            <span class="cam-time" title="公式ページの表示（データ取得時点）">${esc(camTimeText(c))}</span>
           </button>
           <div class="cam-info">
-            <div class="cam-name">${esc(c.name)}${c.stale ? '<span class="chip">前回値</span>' : ''}${old ? '<span class="chip warn">更新遅延</span>' : ''}</div>
+            <div class="cam-name">${esc(c.name)}${c.stale ? '<span class="chip">前回値</span>' : ''}</div>
             ${obsSummaryHtml(c)}
           </div>
         </article>`;
     }).join('');
     attachImageFallback($('cameraGrid'));
+    renderCamNotice();
   }
 
   // 画像が読めない場合：サムネイル → 「画像取得不可」の順にフォールバック
@@ -450,11 +471,10 @@
 
   function openViewer(c) {
     $('viewerTitle').textContent = `${c.name}（ライブカメラ）`;
-    const min = minutesSince(c.captured_at);
     $('viewerBody').innerHTML = `
       <img src="${esc(camImageUrl(c))}" alt="${esc(c.name)} のライブカメラ画像" data-fallback="${esc(c.thumb_url || '')}">
       <div class="meta">
-        <span>撮影 ${esc(c.captured_text || '時刻不明')}${min != null ? `（${agoText(min)}）` : ''}</span>
+        <span>画像は最新／${esc(camTimeText(c))}（公式表示）</span>
         <a href="${esc(c.page_url)}" target="_blank" rel="noopener">公式ページで見る</a>
       </div>
       ${obsSummaryHtml(c)}`;
