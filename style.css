@@ -1,9 +1,10 @@
 /*
   みちのく有料道路 状況モニター - スタイル
   作成日 : 2026-12-06
-  更新日 : 2026-12-07
-  バージョン : β1.2.1
-  変更履歴 : β1.2.1 カメラ欄の更新遅延表示を追加
+  更新日 : 2026-12-08
+  バージョン : β1.3.0
+  変更履歴 : β1.3.0 取得状態（公式から取得／取得中／保存データ）表示を追加
+             β1.2.1 カメラ欄の更新遅延表示を追加
              β1.2.0 24時間グラフ（気温・積雪深）のスタイルを追加
              β1.1.0 ヘッダーの通行状況表示を追加
 */
@@ -88,6 +89,10 @@ button { font: inherit; color: inherit; }
 .updated time { font-weight: 600; }
 .updated .ago { font-size: 12px; color: var(--text-dim); }
 .updated .ago.old { color: var(--warn); }
+.live-state { font-size: 11px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-dim); white-space: nowrap; }
+.live-state.ok { color: var(--ok); border-color: rgba(63, 185, 80, .5); }
+.live-state.loading { color: var(--accent); border-color: rgba(88, 166, 255, .5); }
+.live-state.fail { color: #1b1300; background: var(--warn); border-color: var(--warn); }
 
 .road-status {
   font-size: 13px;

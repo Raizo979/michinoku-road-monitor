@@ -1,6 +1,6 @@
 # みちのく有料道路 状況モニター
 
-作成日 : 2026-12-06 / 更新日 : 2026-12-06 / バージョン : β1.0.0
+作成日 : 2026-12-06 / 更新日 : 2026-12-08 / バージョン : β1.3.0
 
 青森みち情報（koutsu-aomori.com）から、みちのく有料道路と周辺の積雪・気温・ライブカメラ・通行規制を
 GitHub Actions で30分ごとに取得し、GitHub Pages で1画面に表示する非公式ダッシュボードです。
@@ -9,11 +9,23 @@ GitHub Actions で30分ごとに取得し、GitHub Pages で1画面に表示す�
 
 ```
 index.html / style.css / app.js      ダッシュボード（GitHub Pages で公開）
-scripts/fetch_road_info.py           データ取得（標準ライブラリのみ）
+scripts/fetch_road_info.py           データ取得（標準ライブラリのみ／予備の保存データ用）
+gas/Code.gs                          リアルタイム取得用 GAS（Webアプリとしてデプロイ）
 data/road_data.json                  取得結果（Actions が自動更新）
 data/images/                         画像ダウンロード方式時の保存先
 .github/workflows/update_data.yml    30分おき＋手動実行
 ```
+
+## リアルタイム取得（GAS）
+
+ページを開いたとき・「更新」ボタンを押したときに、GAS 経由で公式サイトから最新を取得します。
+
+1. script.google.com で新規プロジェクトを作成し、`gas/Code.gs` の内容を貼り付け
+2. デプロイ → 新しいデプロイ → ウェブアプリ（実行：自分／アクセス：全員）
+3. 発行された URL を `app.js` の `LIVE_API_URL` に設定
+
+GAS 側で結果を5分間キャッシュするため、公式サイトへのアクセスは最大5分に1回です。
+GAS の取得に失敗した場合は、GitHub Actions が保存した `data/road_data.json` を表示します。
 
 ## ローカル確認
 

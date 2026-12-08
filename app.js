@@ -1,9 +1,10 @@
 /*
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
-  更新日 : 2026-12-07
-  バージョン : β1.2.1
-  変更履歴 : β1.2.1 カメラ時刻を「取得時 ○○ 現在」表示に変更、画像は常に最新を読込、
+  更新日 : 2026-12-08
+  バージョン : β1.3.0
+  変更履歴 : β1.3.0 GAS 経由で開いた時点の最新データを取得（失敗時は保存データを表示）
+             β1.2.1 カメラ時刻を「取得時 ○○ 現在」表示に変更、画像は常に最新を読込、
                     更新遅延はカメラ単位ではなく自動取得が止まっている時のみ表示
              β1.2.0 観測カードに気温・積雪深の24時間グラフを追加（ホバー/タップで値表示）
              β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖・予定は非表示）、ヘッダーに通行状況を表示
@@ -11,10 +12,13 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.2.1';
-  const DATA_URL = 'data/road_data.json';
+  const APP_VERSION = 'β1.3.0';
+  const DATA_URL = 'data/road_data.json';  // GitHub Actions が保存するデータ（予備）
+  // GAS（Webアプリ）の URL。空なら保存データのみ表示
+  const LIVE_API_URL = '';
+  const LIVE_TIMEOUT_MS = 25 * 1000;        // GAS 応答の待ち時間
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 画面の自動再読込（5分）
-  const DATA_OLD_MIN = 90;                  // データが古いと警告する分数
+  const DATA_OLD_MIN = 30;                  // データが古いと警告する分数
 
   const $ = (id) => document.getElementById(id);
   let data = null;
@@ -63,28 +67,97 @@
   };
 
   // ---------- データ取得 ----------
+  // ① 保存データ（GitHub）を即表示 → ② GAS から最新を取得して差し替え
   async function load(manual = false) {
     const btn = $('reloadBtn');
     btn.classList.add('loading');
     btn.disabled = true;
+    imageBust = manual ? Date.now() : null;
     try {
-      const res = await fetch(`${DATA_URL}?t=${Date.now()}`, { cache: 'no-store' });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      data = await res.json();
-      imageBust = manual ? Date.now() : null;
-      render();
+      if (!data || !LIVE_API_URL) {
+        try {
+          const saved = await fetchJson(`${DATA_URL}?t=${Date.now()}`);
+          if (!data || !data.live || Date.parse(saved.updated_at) > Date.parse(data.updated_at)) {
+            data = saved;
+            render();
+          }
+        } catch (e) {
+          console.error(e);
+          if (!LIVE_API_URL) throw e;
+        }
+      }
+      if (LIVE_API_URL) {
+        setLiveState('loading');
+        try {
+          const live = await fetchJson(`${LIVE_API_URL}${manual ? '?refresh=1' : ''}`, LIVE_TIMEOUT_MS);
+          if (live.error || !Array.isArray(live.stations)) throw new Error(live.error || '応答の形式が不正です');
+          data = mergeLive(data, live);
+          render();
+          setLiveState('ok');
+        } catch (e) {
+          console.error(e);
+          setLiveState('fail', e.message);
+          if (!data) throw e;
+          if (manual) toast('最新の取得に失敗しました。保存データを表示しています', true);
+          return;
+        }
+      }
       if (manual) toast('最新の情報に更新しました');
     } catch (e) {
-      console.error(e);
       toast(`データの読み込みに失敗しました（${e.message}）`, true);
       if (!data) {
         $('statusMain').textContent = 'データを読み込めません';
-        $('statusSub').textContent = 'data/road_data.json を確認してください';
+        $('statusSub').textContent = '時間をおいて再度お試しください';
       }
     } finally {
       btn.classList.remove('loading');
       btn.disabled = false;
     }
+  }
+
+  async function fetchJson(url, timeoutMs = 15000) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+    try {
+      const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return await res.json();
+    } catch (e) {
+      throw new Error(e.name === 'AbortError' ? '応答がありません（タイムアウト）' : e.message);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // GAS で取れなかった地点・カメラは保存データで補う（「前回値」表示）
+  function mergeLive(saved, live) {
+    const fill = (liveList, savedList) => {
+      const ids = new Set((liveList || []).map((x) => x.id));
+      const extra = (savedList || []).filter((x) => !ids.has(x.id)).map((x) => ({ ...x, stale: true }));
+      return [...(liveList || []), ...extra];
+    };
+    const out = { ...live };
+    if (saved) {
+      out.stations = fill(live.stations, saved.stations);
+      out.cameras = fill(live.cameras, saved.cameras);
+      if (live.michinoku_status?.status === 'unknown' && saved.michinoku_status) {
+        out.michinoku_status = { ...saved.michinoku_status, stale: true };
+      }
+      if (!(live.regulations || []).length && (live.errors || []).some((e) => e.section === '規制一覧')) {
+        out.regulations = saved.regulations || [];
+      }
+    }
+    return out;
+  }
+
+  // ヘッダーの取得状態表示
+  function setLiveState(state, msg = '') {
+    const el = $('liveState');
+    if (!el) return;
+    el.hidden = false;
+    el.className = `live-state ${state}`;
+    el.textContent = { loading: '最新を取得中…', ok: '公式から取得', fail: '保存データ表示中' }[state] || '';
+    el.title = state === 'fail' ? `最新の取得に失敗しました：${msg}` : '';
   }
 
   // ---------- 描画 ----------
@@ -112,7 +185,7 @@
     const el = $('updatedAgo');
     el.textContent = min == null ? '' : `（${agoText(min)}）`;
     el.classList.toggle('old', min != null && min > DATA_OLD_MIN);
-    el.title = min != null && min > DATA_OLD_MIN ? '自動取得が止まっている可能性があります' : '';
+    el.title = min != null && min > DATA_OLD_MIN ? 'データが古くなっています' : '';
     renderCamNotice();
   }
 
@@ -356,7 +429,8 @@
   // 公式ページの「○○ 現在」（データ取得時点）を短く表示
   function camTimeText(c) {
     const t = c.captured_text ? c.captured_text.slice(5) : null;   // "MM/DD HH:MM"
-    return t ? `取得時 ${t} 現在` : '取得時刻不明';
+    if (!t) return '時刻不明';
+    return data && data.live ? `${t} 現在` : `取得時 ${t} 現在`;
   }
 
   // 自動取得が止まっているときだけ、カメラ欄に注意を出す
@@ -367,8 +441,9 @@
     const stopped = min != null && min > DATA_OLD_MIN;
     el.hidden = !stopped;
     if (stopped) {
-      el.textContent = `更新遅延：自動取得が${agoText(min).replace('前', '')}止まっています。`
-        + `画像は最新ですが、時刻と観測値は ${data.updated_at_text || ''} 時点のものです。`;
+      el.textContent = `更新遅延：データが${agoText(min).replace('前', '')}古くなっています。`
+        + `画像は最新ですが、時刻と観測値は ${data.updated_at_text || ''} 時点のものです。`
+        + '（「更新」ボタンで再取得できます）';
     }
   }
 
@@ -436,7 +511,7 @@
     const el = $('fetchErrors');
     el.hidden = !errs.length;
     el.textContent = errs.length
-      ? `前回の自動取得で ${errs.length} 件のエラー：` + errs.map((e) => `${e.section}（${e.message}）`).join('／')
+      ? `${data.live ? '今回の取得' : '前回の自動取得'}で ${errs.length} 件のエラー：` + errs.map((e) => `${e.section}（${e.message}）`).join('／')
       : '';
   }
 
