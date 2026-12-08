@@ -3,9 +3,10 @@
 みちのく有料道路 状況モニター - データ取得スクリプト
 
 作成日 : 2026-12-06
-更新日 : 2026-12-06
-バージョン : β1.0.1
-変更履歴 : β1.0.1 観測地点から道の駅しちのへを削除
+更新日 : 2026-12-08
+バージョン : β1.0.2
+変更履歴 : β1.0.2 特殊文字（U+2028等）をエスケープ表記に修正
+           β1.0.1 観測地点から道の駅しちのへを削除
 
 青森みち情報（https://www.koutsu-aomori.com/）から、みちのく有料道路と
 その周辺の積雪・気象データ、ライブカメラ画像、通行規制情報を取得し、
@@ -42,7 +43,7 @@ from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
-VERSION = "β1.0.1"
+VERSION = "β1.0.2"
 
 # ---------------------------------------------------------------------------
 # 設定
@@ -235,12 +236,12 @@ def parse_tables(html_text: str) -> list[list[list[dict]]]:
 
 
 def clean(s: str) -> str:
-    return re.sub(r"\s+", " ", unescape(s).replace("　", " ")).strip()
+    return re.sub(r"\s+", " ", unescape(s).replace("\u3000", " ")).strip()
 
 
 def flat(s: str) -> str:
     """改行・空白を除去した比較用文字列"""
-    return re.sub(r"\s+", "", s.replace("　", ""))
+    return re.sub(r"\s+", "", s.replace("\u3000", ""))
 
 
 def num(s: str | None) -> float | None:
@@ -484,7 +485,7 @@ class Json5:
         s = self.s
         while self.i < len(s):
             c = s[self.i]
-            if c in " \t\r\n﻿   ":
+            if c in " \t\r\n\ufeff\u00a0\u2028\u2029":
                 self.i += 1
             elif s.startswith("//", self.i):
                 j = s.find("\n", self.i)
@@ -591,7 +592,7 @@ class Json5:
                 if n == "\r" and self.s[self.i + 2:self.i + 3] == "\n":
                     self.i += 3
                     continue
-                if n in "\n\r  ":
+                if n in "\n\r\u2028\u2029":
                     self.i += 2
                     continue
                 buf.append(self._esc.get(n, n))

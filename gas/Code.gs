@@ -3,7 +3,8 @@
  *
  * 作成日 : 2026-12-08
  * 更新日 : 2026-12-08
- * バージョン : β1.0.0
+ * バージョン : β1.0.1
+ * 変更履歴 : β1.0.1 特殊文字（U+2028等）をエスケープ表記に修正（貼り付け時の警告対策）
  *
  * 画面（GitHub Pages）から呼ばれたときに、青森みち情報から最新データを取得して
  * JSON で返す中継役。出力形式は scripts/fetch_road_info.py と同じ。
@@ -16,7 +17,7 @@
  *           実行ユーザー「自分」／アクセスできるユーザー「全員」
  */
 
-var VERSION = 'β1.0.0';
+var VERSION = 'β1.0.1';
 var BASE = 'https://www.koutsu-aomori.com';
 var CACHE_KEY = 'road_data_v1';
 var CACHE_SEC = 300;      // 通常の使い回し時間（秒）
@@ -210,8 +211,8 @@ function decodeEntities_(s) {
     });
 }
 
-function clean_(s) { return String(s || '').replace(/　/g, ' ').replace(/\s+/g, ' ').trim(); }
-function flat_(s) { return String(s || '').replace(/[\s　]+/g, ''); }
+function clean_(s) { return String(s || '').replace(/\u3000/g, ' ').replace(/\s+/g, ' ').trim(); }
+function flat_(s) { return String(s || '').replace(/[\s\u3000]+/g, ''); }
 
 function num_(s) {
   if (s == null) return null;
@@ -365,7 +366,7 @@ function parseSignal_(html) {
 // 規制一覧（JSON5）
 // ---------------------------------------------------------------------------
 function parseRegulations_(text, now) {
-  var items = json5Parse_(text.replace(/^﻿/, ''));
+  var items = json5Parse_(text.replace(/^\ufeff/, ''));
   if (!Array.isArray(items)) throw new Error('traffic_regulation.json5 が配列ではありません');
   var out = [];
   items.forEach(function (it) {
@@ -408,7 +409,7 @@ function json5Parse_(s) {
   function ws() {
     for (;;) {
       var c = s.charAt(i);
-      if (c && ' \t\r\n ﻿  '.indexOf(c) >= 0) { i++; continue; }
+      if (c && ' \t\r\n\u00a0\ufeff\u2028\u2029'.indexOf(c) >= 0) { i++; continue; }
       if (s.substr(i, 2) === '//') { var j = s.indexOf('\n', i); i = j < 0 ? s.length : j + 1; continue; }
       if (s.substr(i, 2) === '/*') { var k = s.indexOf('*/', i + 2); i = k < 0 ? s.length : k + 2; continue; }
       break;
