@@ -3,8 +3,9 @@
   みちのく有料道路 状況モニター
   作成日 : 2026-12-06
   更新日 : 2026-12-08
-  バージョン : β1.3.0
-  変更履歴 : β1.3.0 開いた時点の最新データを GAS 経由で取得、取得状態をヘッダーに表示
+  バージョン : β1.3.1
+  変更履歴 : β1.3.1 GAS の URL を設定（app.js）
+             β1.3.0 開いた時点の最新データを GAS 経由で取得、取得状態をヘッダーに表示
              β1.2.1 カメラ時刻表示の見直し（取得時 ○○ 現在／自動取得停止時のみ更新遅延表示）
              β1.2.0 観測カードに気温・積雪深の24時間グラフを追加
              β1.1.0 規制情報は規制発生時のみ表示（冬期閉鎖は非表示）、ヘッダーに通行状況を表示
@@ -22,7 +23,7 @@
   <header class="app-header">
     <div class="title-block">
       <h1>みちのく有料道路 状況モニター</h1>
-      <span class="version" id="appVersion">β1.3.0</span>
+      <span class="version" id="appVersion">β1.3.1</span>
     </div>
     <div class="header-meta">
       <span class="road-status unknown" id="roadStatus" title="みちのく有料道路の通行状況">● 状況確認中</span>
@@ -85,7 +86,7 @@
       ／ <a id="regLink" href="https://www.koutsu-aomori.com/tukodome_map/index.html" target="_blank" rel="noopener">通行規制マップ</a>
     </p>
     <p class="note">本ページは非公式の閲覧用ツールです。データはページを開いた時点で公式サイトから取得しています（失敗時は保存データを表示）。運転前には必ず公式情報をご確認ください。</p>
-    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.3.0</span></p>
+    <p class="note">みちのく有料道路 状況モニター <span id="footVersion">β1.3.1</span></p>
   </footer>
 
   <!-- 拡大表示用フローティングウィンドウ（ドラッグ移動・最小化・閉じる） -->

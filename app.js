@@ -2,8 +2,9 @@
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
   更新日 : 2026-12-08
-  バージョン : β1.3.0
-  変更履歴 : β1.3.0 GAS 経由で開いた時点の最新データを取得（失敗時は保存データを表示）
+  バージョン : β1.3.1
+  変更履歴 : β1.3.1 GAS の URL を設定
+             β1.3.0 GAS 経由で開いた時点の最新データを取得（失敗時は保存データを表示）
              β1.2.1 カメラ時刻を「取得時 ○○ 現在」表示に変更、画像は常に最新を読込、
                     更新遅延はカメラ単位ではなく自動取得が止まっている時のみ表示
              β1.2.0 観測カードに気温・積雪深の24時間グラフを追加（ホバー/タップで値表示）
@@ -12,10 +13,10 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.3.0';
+  const APP_VERSION = 'β1.3.1';
   const DATA_URL = 'data/road_data.json';  // GitHub Actions が保存するデータ（予備）
   // GAS（Webアプリ）の URL。空なら保存データのみ表示
-  const LIVE_API_URL = '';
+  const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbwQPaR-zAMw8aItaV8PR4BH9KEsiBSIFLrB_UzwH10UJqIvdB_pp3nd3ZT23Q7o6rsvVQ/exec';
   const LIVE_TIMEOUT_MS = 25 * 1000;        // GAS 応答の待ち時間
   const AUTO_REFRESH_MS = 5 * 60 * 1000;   // 画面の自動再読込（5分）
   const DATA_OLD_MIN = 30;                  // データが古いと警告する分数
