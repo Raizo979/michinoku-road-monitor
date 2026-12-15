@@ -1,9 +1,10 @@
 /*
   みちのく有料道路 状況モニター - スタイル
   作成日 : 2026-12-06
-  更新日 : 2026-12-08
-  バージョン : β1.3.0
-  変更履歴 : β1.3.0 取得状態（公式から取得／取得中／保存データ）表示を追加
+  更新日 : 2026-12-15
+  バージョン : β1.4.0
+  変更履歴 : β1.4.0 気温による観測カードの色分け、横並びカードの行位置を統一
+             β1.3.0 取得状態（公式から取得／取得中／保存データ）表示を追加
              β1.2.1 カメラ欄の更新遅延表示を追加
              β1.2.0 24時間グラフ（気温・積雪深）のスタイルを追加
              β1.1.0 ヘッダーの通行状況表示を追加
@@ -218,7 +219,6 @@ main {
 .chip.ok { color: var(--ok); border-color: rgba(63, 185, 80, .4); }
 .chip.danger { color: #fff; background: var(--danger); border-color: var(--danger); }
 .chip.warn { color: #1b1300; background: var(--warn); border-color: var(--warn); }
-.chip.cold { color: var(--cold); border-color: rgba(121, 192, 255, .5); }
 .chip.dim { color: var(--text-dim); }
 
 .reg-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
@@ -241,6 +241,41 @@ main {
 /* ---------- 観測カード ---------- */
 .station-card { min-width: 0; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
 .station-card.stale { opacity: .75; }
+/* 横に並ぶカードの行（見出し・気温・観測値・グラフ・フッター）の高さを揃え、表示の有無で位置がずれないようにする */
+@supports (grid-template-rows: subgrid) {
+  .station-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 5; grid-template-rows: subgrid; }
+}
+
+/* 気温 0℃以下のカード全体の色（背景色 --cold-bg は app.js の coldColor で 0.1℃ ごとに計算）
+   背景の明るさに合わせ、カード内の文字・線・グラフの色を差し替える */
+.station-card[data-cold] {
+  background: var(--cold-bg);
+  color: var(--text);
+  --surface: var(--cold-bg);
+  --accent: var(--text);
+  --cold: var(--text);
+}
+.station-card[data-cold="light"] {   /* 明るい背景（水色〜青）：濃い文字 */
+  --surface-2: rgba(255, 255, 255, .3);
+  --border: rgba(0, 20, 45, .4);
+  --text: #00101f;
+  --text-dim: #00172b;
+  --warn: #5a0000;
+  --c-temp: #00307a;
+  --c-snow: #00452f;
+}
+.station-card[data-cold="dark"] {    /* 暗い背景（濃い青〜紫）：白い文字 */
+  --surface-2: rgba(0, 0, 0, .25);
+  --border: rgba(255, 255, 255, .35);
+  --text: #fff;
+  --text-dim: #eaf2fa;
+  --warn: #ffe27a;
+  --c-temp: #b5e2ff;
+  --c-snow: #8ff5d3;
+}
+.station-card[data-cold] .spark-tip { color: #fff; }
+.station-card[data-cold] .chip.warn { background: #ffd95a; border-color: #ffd95a; }
+
 .st-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .st-name { font-weight: 700; font-size: 16px; line-height: 1.3; }
 .st-area { font-size: 12px; color: var(--text-dim); }
@@ -252,7 +287,6 @@ main {
   letter-spacing: -.01em;
 }
 .st-temp .unit { font-size: 18px; font-weight: 600; margin-left: 2px; color: var(--text-dim); }
-.st-temp.freeze { color: var(--cold); }
 .st-temp.na { color: var(--text-dim); font-size: 22px; }
 .metrics {
   display: grid;

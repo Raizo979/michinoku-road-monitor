@@ -1,9 +1,10 @@
 /*
   みちのく有料道路 状況モニター - 画面処理
   作成日 : 2026-12-06
-  更新日 : 2026-12-08
-  バージョン : β1.3.1
-  変更履歴 : β1.3.1 GAS の URL を設定
+  更新日 : 2026-12-15
+  バージョン : β1.4.0
+  変更履歴 : β1.4.0 観測カードの背景を気温（0℃以下）に応じて0.1℃単位で色分け、凍結注意の表示を廃止
+             β1.3.1 GAS の URL を設定
              β1.3.0 GAS 経由で開いた時点の最新データを取得（失敗時は保存データを表示）
              β1.2.1 カメラ時刻を「取得時 ○○ 現在」表示に変更、画像は常に最新を読込、
                     更新遅延はカメラ単位ではなく自動取得が止まっている時のみ表示
@@ -13,7 +14,7 @@
 (() => {
   'use strict';
 
-  const APP_VERSION = 'β1.3.1';
+  const APP_VERSION = 'β1.4.0';
   const DATA_URL = 'data/road_data.json';  // GitHub Actions が保存するデータ（予備）
   // GAS（Webアプリ）の URL。空なら保存データのみ表示
   const LIVE_API_URL = 'https://script.google.com/macros/s/AKfycbwQPaR-zAMw8aItaV8PR4BH9KEsiBSIFLrB_UzwH10UJqIvdB_pp3nd3ZT23Q7o6rsvVQ/exec';
@@ -245,6 +246,30 @@
     return (data.stations || []).find((s) => s.id === id);
   }
 
+  // 気温による観測カードの色。0℃以下が対象で、基準点の間を補間して 0.1℃ ごとに連続的に変える
+  //   最後の基準点（-12℃）より低い気温は同じ色
+  const COLD_STOPS = [
+    [0, [150, 222, 255]],     // 水色
+    [-3, [58, 160, 236]],     // 青
+    [-6, [20, 80, 192]],      // 濃い青
+    [-9, [70, 44, 196]],      // 青紫
+    [-12, [142, 30, 184]],    // 紫
+  ];
+  function coldColor(t) {
+    if (t == null || t > 0) return null;
+    const last = COLD_STOPS[COLD_STOPS.length - 1];
+    const temp = Math.max(t, last[0]);
+    const i = Math.max(1, COLD_STOPS.findIndex(([deg]) => temp >= deg));
+    const [t0, c0] = COLD_STOPS[i - 1];
+    const [t1, c1] = COLD_STOPS[i];
+    const k = (t0 - temp) / (t0 - t1);
+    const rgb = c0.map((v, n) => Math.round(v + (c1[n] - v) * k));
+    // 背景の明るさ（WCAG 相対輝度）から、読みやすい文字色（濃色／白）を選ぶ
+    const [r, g, b] = rgb.map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+    const bright = 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19;
+    return { bg: `rgb(${rgb.join(',')})`, tone: bright ? 'light' : 'dark' };
+  }
+
   function renderStations() {
     const list = data.stations || [];
     if (!list.length) {
@@ -256,7 +281,7 @@
       const S = s.stats || {};
       const fields = s.fields || [];
       const t = L.temp_val;
-      const freeze = t != null && t <= 0;
+      const cold = coldColor(t);
       const obsMin = minutesSince(L.time_iso);
       const rows = [];
       if (fields.includes('snow_depth')) rows.push(['積雪深', fmt(L.snow_depth_val, 'cm'), false]);
@@ -269,13 +294,12 @@
       if (fields.includes('road_surface')) rows.push(['路面', L.road_surface || '—', !!L.road_surface && !/乾燥/.test(L.road_surface)]);
 
       const chips = [];
-      if (freeze) chips.push('<span class="chip cold">凍結注意</span>');
       if ((L.snowfall_val || 0) > 0) chips.push('<span class="chip warn">降雪中</span>');
       if (s.stale) chips.push('<span class="chip">前回値</span>');
       if (!L.time) chips.push('<span class="chip">欠測</span>');
 
       return `
-        <article class="card station-card${s.stale ? ' stale' : ''}">
+        <article class="card station-card${s.stale ? ' stale' : ''}"${cold ? ` data-cold="${cold.tone}" style="--cold-bg:${cold.bg}"` : ''}>
           <div class="st-head">
             <div>
               <div class="st-name">${esc(s.name)}</div>
@@ -285,7 +309,7 @@
           </div>
           ${t == null
             ? '<div class="st-temp na">気温 —</div>'
-            : `<div class="st-temp${freeze ? ' freeze' : ''}">${t.toFixed(1)}<span class="unit">℃</span></div>`}
+            : `<div class="st-temp">${t.toFixed(1)}<span class="unit">℃</span></div>`}
           <dl class="metrics">
             ${rows.map(([k, v, hot]) => `<div><dt>${k}</dt><dd class="${hot ? 'hot' : ''}">${esc(v)}</dd></div>`).join('')}
           </dl>
