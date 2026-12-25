@@ -1,7 +1,7 @@
 {
   "version": "β1.0.2",
-  "updated_at": "2026-12-25T23:24:42+09:00",
-  "updated_at_text": "2026/12/25 23:24",
+  "updated_at": "2026-12-26T04:58:12+09:00",
+  "updated_at_text": "2026/12/26 04:58",
   "source": {
     "name": "青森みち情報（青森県）",
     "url": "https://www.koutsu-aomori.com/cgi-bin/index.cgi",
@@ -13,7 +13,7 @@
   "michinoku_status": {
     "status": "open",
     "label": "通行止めなし",
-    "site_time": "12月25日23時24分",
+    "site_time": "12月26日04時58分",
     "signals": [
       {
         "name": "国道（国管理）",
@@ -118,23 +118,73 @@
         "temp"
       ],
       "latest": {
-        "time": "2026/12/25 23:00",
-        "time_iso": "2026-12-25T23:00:00+09:00",
-        "snow_depth": "0cm",
-        "snow_depth_val": 0.0,
+        "time": "2026/12/26 04:00",
+        "time_iso": "2026-12-26T04:00:00+09:00",
+        "snow_depth": "3cm",
+        "snow_depth_val": 3.0,
         "snowfall": "0cm",
         "snowfall_val": 0.0,
-        "temp": "1.7℃",
-        "temp_val": 1.7
+        "temp": "-0.8℃",
+        "temp_val": -0.8
       },
       "stats": {
-        "snowfall_3h": 0.0,
-        "snowfall_24h": 1.0,
+        "snowfall_3h": 3.0,
+        "snowfall_24h": 4.0,
         "temp_min_24h": -1.2,
-        "temp_max_24h": 1.7,
-        "snow_depth_change_24h": 0.0
+        "temp_max_24h": 2.6,
+        "snow_depth_change_24h": 3.0
       },
       "history": [
+        {
+          "time": "2026/12/26 04:00",
+          "time_iso": "2026-12-26T04:00:00+09:00",
+          "snow_depth": "3cm",
+          "snow_depth_val": 3.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "-0.8℃",
+          "temp_val": -0.8
+        },
+        {
+          "time": "2026/12/26 03:00",
+          "time_iso": "2026-12-26T03:00:00+09:00",
+          "snow_depth": "3cm",
+          "snow_depth_val": 3.0,
+          "snowfall": "3cm",
+          "snowfall_val": 3.0,
+          "temp": "-0.8℃",
+          "temp_val": -0.8
+        },
+        {
+          "time": "2026/12/26 02:00",
+          "time_iso": "2026-12-26T02:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "-0.1℃",
+          "temp_val": -0.1
+        },
+        {
+          "time": "2026/12/26 01:00",
+          "time_iso": "2026-12-26T01:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "2.6℃",
+          "temp_val": 2.6
+        },
+        {
+          "time": "2026/12/26 00:00",
+          "time_iso": "2026-12-26T00:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "0.4℃",
+          "temp_val": 0.4
+        },
         {
           "time": "2026/12/25 23:00",
           "time_iso": "2026-12-25T23:00:00+09:00",
@@ -324,56 +374,6 @@
           "snowfall_val": 0.0,
           "temp": "-0.8℃",
           "temp_val": -0.8
-        },
-        {
-          "time": "2026/12/25 04:00",
-          "time_iso": "2026-12-25T04:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.3℃",
-          "temp_val": 0.3
-        },
-        {
-          "time": "2026/12/25 03:00",
-          "time_iso": "2026-12-25T03:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.4℃",
-          "temp_val": 0.4
-        },
-        {
-          "time": "2026/12/25 02:00",
-          "time_iso": "2026-12-25T02:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.3℃",
-          "temp_val": 0.3
-        },
-        {
-          "time": "2026/12/25 01:00",
-          "time_iso": "2026-12-25T01:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.3℃",
-          "temp_val": 0.3
-        },
-        {
-          "time": "2026/12/25 00:00",
-          "time_iso": "2026-12-25T00:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.4℃",
-          "temp_val": 0.4
         }
       ],
       "stale": false
@@ -390,23 +390,73 @@
         "temp"
       ],
       "latest": {
-        "time": "2026/12/25 23:00",
-        "time_iso": "2026-12-25T23:00:00+09:00",
-        "snow_depth": "3cm",
-        "snow_depth_val": 3.0,
-        "snowfall": "0cm",
-        "snowfall_val": 0.0,
-        "temp": "0.5℃",
-        "temp_val": 0.5
+        "time": "2026/12/26 04:00",
+        "time_iso": "2026-12-26T04:00:00+09:00",
+        "snow_depth": "8cm",
+        "snow_depth_val": 8.0,
+        "snowfall": "1cm",
+        "snowfall_val": 1.0,
+        "temp": "-1℃",
+        "temp_val": -1.0
       },
       "stats": {
-        "snowfall_3h": 0.0,
-        "snowfall_24h": 4.0,
-        "temp_min_24h": -2.0,
-        "temp_max_24h": 0.5,
-        "snow_depth_change_24h": 3.0
+        "snowfall_3h": 7.0,
+        "snowfall_24h": 11.0,
+        "temp_min_24h": -1.8,
+        "temp_max_24h": 1.4,
+        "snow_depth_change_24h": 8.0
       },
       "history": [
+        {
+          "time": "2026/12/26 04:00",
+          "time_iso": "2026-12-26T04:00:00+09:00",
+          "snow_depth": "8cm",
+          "snow_depth_val": 8.0,
+          "snowfall": "1cm",
+          "snowfall_val": 1.0,
+          "temp": "-1℃",
+          "temp_val": -1.0
+        },
+        {
+          "time": "2026/12/26 03:00",
+          "time_iso": "2026-12-26T03:00:00+09:00",
+          "snow_depth": "7cm",
+          "snow_depth_val": 7.0,
+          "snowfall": "5cm",
+          "snowfall_val": 5.0,
+          "temp": "-0.9℃",
+          "temp_val": -0.9
+        },
+        {
+          "time": "2026/12/26 02:00",
+          "time_iso": "2026-12-26T02:00:00+09:00",
+          "snow_depth": "2cm",
+          "snow_depth_val": 2.0,
+          "snowfall": "1cm",
+          "snowfall_val": 1.0,
+          "temp": "0.1℃",
+          "temp_val": 0.1
+        },
+        {
+          "time": "2026/12/26 01:00",
+          "time_iso": "2026-12-26T01:00:00+09:00",
+          "snow_depth": "1cm",
+          "snow_depth_val": 1.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "1.4℃",
+          "temp_val": 1.4
+        },
+        {
+          "time": "2026/12/26 00:00",
+          "time_iso": "2026-12-26T00:00:00+09:00",
+          "snow_depth": "1cm",
+          "snow_depth_val": 1.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "0.2℃",
+          "temp_val": 0.2
+        },
         {
           "time": "2026/12/25 23:00",
           "time_iso": "2026-12-25T23:00:00+09:00",
@@ -596,56 +646,6 @@
           "snowfall_val": 0.0,
           "temp": "-1.8℃",
           "temp_val": -1.8
-        },
-        {
-          "time": "2026/12/25 04:00",
-          "time_iso": "2026-12-25T04:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-2℃",
-          "temp_val": -2.0
-        },
-        {
-          "time": "2026/12/25 03:00",
-          "time_iso": "2026-12-25T03:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-1℃",
-          "temp_val": -1.0
-        },
-        {
-          "time": "2026/12/25 02:00",
-          "time_iso": "2026-12-25T02:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-0.1℃",
-          "temp_val": -0.1
-        },
-        {
-          "time": "2026/12/25 01:00",
-          "time_iso": "2026-12-25T01:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-0.5℃",
-          "temp_val": -0.5
-        },
-        {
-          "time": "2026/12/25 00:00",
-          "time_iso": "2026-12-25T00:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-0.3℃",
-          "temp_val": -0.3
         }
       ],
       "stale": false
@@ -662,23 +662,73 @@
         "temp"
       ],
       "latest": {
-        "time": "2026/12/25 23:00",
-        "time_iso": "2026-12-25T23:00:00+09:00",
-        "snow_depth": "7cm",
-        "snow_depth_val": 7.0,
-        "snowfall": "1cm",
-        "snowfall_val": 1.0,
-        "temp": "0.1℃",
-        "temp_val": 0.1
+        "time": "2026/12/26 04:00",
+        "time_iso": "2026-12-26T04:00:00+09:00",
+        "snow_depth": "6cm",
+        "snow_depth_val": 6.0,
+        "snowfall": "0cm",
+        "snowfall_val": 0.0,
+        "temp": "0.4℃",
+        "temp_val": 0.4
       },
       "stats": {
-        "snowfall_3h": 2.0,
-        "snowfall_24h": 8.0,
+        "snowfall_3h": 1.0,
+        "snowfall_24h": 9.0,
         "temp_min_24h": -1.3,
-        "temp_max_24h": 1.7,
-        "snow_depth_change_24h": 7.0
+        "temp_max_24h": 1.6,
+        "snow_depth_change_24h": 6.0
       },
       "history": [
+        {
+          "time": "2026/12/26 04:00",
+          "time_iso": "2026-12-26T04:00:00+09:00",
+          "snow_depth": "6cm",
+          "snow_depth_val": 6.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "0.4℃",
+          "temp_val": 0.4
+        },
+        {
+          "time": "2026/12/26 03:00",
+          "time_iso": "2026-12-26T03:00:00+09:00",
+          "snow_depth": "6cm",
+          "snow_depth_val": 6.0,
+          "snowfall": "1cm",
+          "snowfall_val": 1.0,
+          "temp": "0℃",
+          "temp_val": 0.0
+        },
+        {
+          "time": "2026/12/26 02:00",
+          "time_iso": "2026-12-26T02:00:00+09:00",
+          "snow_depth": "5cm",
+          "snow_depth_val": 5.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "1.4℃",
+          "temp_val": 1.4
+        },
+        {
+          "time": "2026/12/26 01:00",
+          "time_iso": "2026-12-26T01:00:00+09:00",
+          "snow_depth": "6cm",
+          "snow_depth_val": 6.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "0℃",
+          "temp_val": 0.0
+        },
+        {
+          "time": "2026/12/26 00:00",
+          "time_iso": "2026-12-26T00:00:00+09:00",
+          "snow_depth": "6cm",
+          "snow_depth_val": 6.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "-0.1℃",
+          "temp_val": -0.1
+        },
         {
           "time": "2026/12/25 23:00",
           "time_iso": "2026-12-25T23:00:00+09:00",
@@ -868,56 +918,6 @@
           "snowfall_val": 0.0,
           "temp": "-0.1℃",
           "temp_val": -0.1
-        },
-        {
-          "time": "2026/12/25 04:00",
-          "time_iso": "2026-12-25T04:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-0.6℃",
-          "temp_val": -0.6
-        },
-        {
-          "time": "2026/12/25 03:00",
-          "time_iso": "2026-12-25T03:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-1.2℃",
-          "temp_val": -1.2
-        },
-        {
-          "time": "2026/12/25 02:00",
-          "time_iso": "2026-12-25T02:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "-0.1℃",
-          "temp_val": -0.1
-        },
-        {
-          "time": "2026/12/25 01:00",
-          "time_iso": "2026-12-25T01:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "1℃",
-          "temp_val": 1.0
-        },
-        {
-          "time": "2026/12/25 00:00",
-          "time_iso": "2026-12-25T00:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "1.7℃",
-          "temp_val": 1.7
         }
       ],
       "stale": false
@@ -934,23 +934,73 @@
         "temp"
       ],
       "latest": {
-        "time": "2026/12/25 23:00",
-        "time_iso": "2026-12-25T23:00:00+09:00",
-        "snow_depth": "0cm",
-        "snow_depth_val": 0.0,
-        "snowfall": "0cm",
-        "snowfall_val": 0.0,
-        "temp": "1.6℃",
-        "temp_val": 1.6
+        "time": "2026/12/26 04:00",
+        "time_iso": "2026-12-26T04:00:00+09:00",
+        "snow_depth": "1cm",
+        "snow_depth_val": 1.0,
+        "snowfall": "1cm",
+        "snowfall_val": 1.0,
+        "temp": "0.3℃",
+        "temp_val": 0.3
       },
       "stats": {
-        "snowfall_3h": 0.0,
-        "snowfall_24h": 1.0,
+        "snowfall_3h": 1.0,
+        "snowfall_24h": 2.0,
         "temp_min_24h": -0.3,
         "temp_max_24h": 3.3,
-        "snow_depth_change_24h": 0.0
+        "snow_depth_change_24h": 1.0
       },
       "history": [
+        {
+          "time": "2026/12/26 04:00",
+          "time_iso": "2026-12-26T04:00:00+09:00",
+          "snow_depth": "1cm",
+          "snow_depth_val": 1.0,
+          "snowfall": "1cm",
+          "snowfall_val": 1.0,
+          "temp": "0.3℃",
+          "temp_val": 0.3
+        },
+        {
+          "time": "2026/12/26 03:00",
+          "time_iso": "2026-12-26T03:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "1℃",
+          "temp_val": 1.0
+        },
+        {
+          "time": "2026/12/26 02:00",
+          "time_iso": "2026-12-26T02:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "1.3℃",
+          "temp_val": 1.3
+        },
+        {
+          "time": "2026/12/26 01:00",
+          "time_iso": "2026-12-26T01:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "2.7℃",
+          "temp_val": 2.7
+        },
+        {
+          "time": "2026/12/26 00:00",
+          "time_iso": "2026-12-26T00:00:00+09:00",
+          "snow_depth": "0cm",
+          "snow_depth_val": 0.0,
+          "snowfall": "0cm",
+          "snowfall_val": 0.0,
+          "temp": "1.5℃",
+          "temp_val": 1.5
+        },
         {
           "time": "2026/12/25 23:00",
           "time_iso": "2026-12-25T23:00:00+09:00",
@@ -1140,56 +1190,6 @@
           "snowfall_val": 0.0,
           "temp": "0.2℃",
           "temp_val": 0.2
-        },
-        {
-          "time": "2026/12/25 04:00",
-          "time_iso": "2026-12-25T04:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.4℃",
-          "temp_val": 0.4
-        },
-        {
-          "time": "2026/12/25 03:00",
-          "time_iso": "2026-12-25T03:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.3℃",
-          "temp_val": 0.3
-        },
-        {
-          "time": "2026/12/25 02:00",
-          "time_iso": "2026-12-25T02:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.9℃",
-          "temp_val": 0.9
-        },
-        {
-          "time": "2026/12/25 01:00",
-          "time_iso": "2026-12-25T01:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "0.8℃",
-          "temp_val": 0.8
-        },
-        {
-          "time": "2026/12/25 00:00",
-          "time_iso": "2026-12-25T00:00:00+09:00",
-          "snow_depth": "0cm",
-          "snow_depth_val": 0.0,
-          "snowfall": "0cm",
-          "snowfall_val": 0.0,
-          "temp": "1.6℃",
-          "temp_val": 1.6
         }
       ],
       "stale": false
@@ -1201,11 +1201,11 @@
       "name": "滝沢",
       "station": "A23",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM026",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM026.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM026.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM026.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam026.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     },
     {
@@ -1213,11 +1213,11 @@
       "name": "料金所（青森側）",
       "station": "A23",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM024",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM024.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM024.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM024.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam024.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     },
     {
@@ -1225,11 +1225,11 @@
       "name": "料金所（七戸側）",
       "station": "E22",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM025",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM025.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM025.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM025.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/cam025.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     },
     {
@@ -1237,11 +1237,11 @@
       "name": "新赤沢橋",
       "station": null,
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM023",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM023.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM023.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM023.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/shinnakazawacam.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     },
     {
@@ -1249,11 +1249,11 @@
       "name": "大坪川橋",
       "station": null,
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM022",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM022.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM022.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM022.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/ootsubokawabashicam.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     },
     {
@@ -1261,11 +1261,11 @@
       "name": "東天間トンネル（七戸側）",
       "station": "E22",
       "page_url": "https://www.koutsu-aomori.com/cgi-bin/popca.cgi?CAM021",
-      "image_url": "https://www.koutsu-aomori.com/camera/CAM021.jpg?20261225231500",
+      "image_url": "https://www.koutsu-aomori.com/camera/CAM021.jpg?20261226044500",
       "image_source": "https://www.koutsu-aomori.com/camera/CAM021.jpg",
       "thumb_url": "https://aomori.cc/mobile/live/img/higashitenmacam.jpg",
-      "captured_at": "2026-12-25T23:15:00+09:00",
-      "captured_text": "2026/12/25 23:15",
+      "captured_at": "2026-12-26T04:45:00+09:00",
+      "captured_text": "2026/12/26 04:45",
       "stale": false
     }
   ],
